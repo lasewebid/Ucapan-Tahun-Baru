@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Tahun Baru 2027 — Ucapan & Partisipasi Hadiah Digital</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Elegan) & Plus Jakarta Sans (Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Canvas Confetti CDN untuk efek selebrasi -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Konfigurasi Tailwind Custom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#060913',
+                        navy: '#0D1326',
+                        gold: {
+                            100: '#FDF3D1',
+                            300: '#F3D27A',
+                            400: '#E5B84B',
+                            500: '#D4A024',
+                            600: '#B07F13',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060913;
+            color: #F8FAFC;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Teks Emas Berkilau */
+        .text-gold-gradient {
+            background: linear-gradient(90deg, #F3D27A 0%, #FFF7D6 25%, #D4A024 50%, #FFF7D6 75%, #F3D27A 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        /* Glassmorphism Mewah */
+        .glass-card {
+            background: rgba(13, 19, 38, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(229, 184, 75, 0.18);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .glass-input {
+            background: rgba(6, 9, 19, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.25s ease;
+        }
+
+        .glass-input:focus {
+            border-color: #E5B84B;
+            box-shadow: 0 0 0 3px rgba(229, 184, 75, 0.15);
+            outline: none;
+        }
+
+        /* Canvas Kembang Api di Latar Belakang */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 160, 36, 0.4);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 160, 36, 0.7);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-midnight relative min-h-screen">
+
+    <!-- Latar Belakang Animasi Kembang Api -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Dekorasi Cahaya Ambient -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-[400px] bg-gold-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-0 right-0 w-[350px] h-[350px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <!-- Header / Top Bar -->
+    <header class="relative z-20 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-2 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold-300 to-gold-600 flex items-center justify-center text-midnight shadow-lg shadow-gold-500/20">
+                <i class="fa-solid fa-champagne-glasses text-sm"></i>
+            </div>
+            <div>
+                <span class="font-serif font-bold text-sm sm:text-base tracking-wide text-gold-100 block leading-none">2027</span>
+                <span class="text-[10px] uppercase tracking-widest text-slate-400">Edisi Spesial</span>
+            </div>
+        </div>
+
+        <button id="open-settings-btn" title="Pengaturan Pengirim & Buat Link"
+            class="glass-card px-3.5 py-2 rounded-full flex items-center gap-2 text-xs font-medium text-gold-300 hover:bg-gold-500/20 transition active:scale-95">
+            <i class="fa-solid fa-gear animate-spin-slow"></i>
+            <span class="hidden sm:inline">Pengaturan</span>
+        </button>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 w-full max-w-4xl mx-auto px-4 sm:px-6 pb-20 space-y-12 sm:space-y-16">
+
+        <!-- 1. HERO SECTION: UCAPAN PERSONALISASI -->
+        <section class="text-center pt-8 sm:pt-12 pb-4">
+            <!-- Badge Tahun Baru -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-400/30 bg-gold-500/10 text-gold-300 text-xs font-medium tracking-wider uppercase mb-6 animate-float">
+                <i class="fa-solid fa-sparkles"></i>
+                <span id="countdown-badge">Menyambut Tahun Baru 2027</span>
+            </div>
+
+            <!-- Sapaan Penerima -->
+            <p class="text-slate-300 text-sm sm:text-base mb-2">Teruntuk yang terkasih,</p>
+            <h2 id="recipient-name" class="font-serif text-xl sm:text-2xl italic text-gold-300 mb-4 px-2">
+                Sahabat & Keluarga Tersayang
+            </h2>
+
+            <!-- Judul Utama -->
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold leading-tight mb-5">
+                Selamat Tahun Baru <br>
+                <span class="text-gold-gradient">2027</span>
+            </h1>
+
+            <!-- Teks Ucapan Utama -->
+            <p id="main-greeting-text" class="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base leading-relaxed mb-8 px-2">
+                Terima kasih telah menjadi bagian indah dalam perjalanan tahun 2026. Semoga di lembaran baru tahun 2027 ini, kita semua senantiasa diberkahi kesehatan, kedamaian, kelimpahan rezeki, dan kebahagiaan yang tiada henti.
+            </p>
+
+            <!-- Tanda Tangan Pengirim -->
+            <div class="mb-9">
+                <span class="text-xs uppercase tracking-widest text-slate-400 block mb-1">Dengan penuh rasa syukur,</span>
+                <span id="sender-name-display" class="font-serif text-lg sm:text-xl text-white font-medium">— Elisia Lase</span>
+            </div>
+
+            <!-- Tombol CTA Utama -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 max-w-md mx-auto sm:max-w-none">
+                <a href="#hadiah-section"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 text-midnight font-bold text-sm shadow-lg shadow-gold-500/25 hover:brightness-110 transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-gift"></i>
+                    Kirim Hadiah Tahun Baru
+                </a>
+                <a href="#guestbook-section"
+                    class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card text-gold-100 font-semibold text-sm hover:bg-white/10 transition active:scale-95 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                    Tulis Ucapan Balik
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. MODUL PARTISIPASI HADIAH (ANGPAO DIGITAL) -->
+        <section id="hadiah-section" class="scroll-mt-8">
+            <div class="glass-card rounded-3xl p-5 sm:p-8 md:p-10 relative overflow-hidden">
+                <!-- Aksen Sudut -->
+                <div class="absolute -top-12 -right-12 w-36 h-36 bg-gold-400/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="text-center mb-8">
+                    <span class="text-gold-400 text-xs font-bold uppercase tracking-widest block mb-2">Partisipasi Digital</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">Kirim Hadiah & Angpao</h2>
+                    <p class="text-slate-400 text-xs sm:text-sm max-w-lg mx-auto">
+                        Kehadiran dan doa Anda sudah menjadi hadiah terbaik. Namun apabila berkenan berbagi kebahagiaan di awal tahun, Anda dapat berpartisipasi melalui saluran di bawah ini.
+                    </p>
+                </div>
+
+                <!-- Pilihan Nominal Cepat -->
+                <div class="mb-7">
+                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">1. Pilih Nominal Hadiah</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mb-3">
+                        <button type="button" data-amount="20000"
+                            class="nominal-btn py-3 px-3 rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-slate-200 hover:border-gold-400/60 transition">
+                            Rp20.000
+                        </button>
+                        <button type="button" data-amount="50000"
+                            class="nominal-btn py-3 px-3 rounded-xl border border-gold-400 bg-gold-500/20 text-sm font-bold text-gold-300 transition shadow-sm shadow-gold-500/10">
+                            Rp50.000
+                        </button>
+                        <button type="button" data-amount="100000"
+                            class="nominal-btn py-3 px-3 rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-slate-200 hover:border-gold-400/60 transition">
+                            Rp100.000
+                        </button>
+                        <button type="button" data-amount="250000"
+                            class="nominal-btn py-3 px-3 rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-slate-200 hover:border-gold-400/60 transition">
+                            Rp250.000
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gold-400 font-bold text-sm">Rp</span>
+                        <input type="text" id="custom-amount-input" value="50.000" inputmode="numeric"
+                            placeholder="Masukkan nominal lainnya..."
+                            class="glass-input w-full rounded-xl py-3 pl-11 pr-4 text-white font-semibold text-sm">
+                    </div>
+                </div>
+
+                <!-- Pilihan Metode Pembayaran (Tabs) -->
+                <div class="mb-8">
+                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">2. Pilih Metode Pembayaran</label>
+                    <div class="grid grid-cols-3 gap-2 bg-midnight/60 p-1.5 rounded-2xl border border-white/5 mb-4">
+                        <button type="button" data-tab="gopay"
+                            class="pay-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 bg-gold-500 text-midnight shadow">
+                            <i class="fa-solid fa-wallet"></i> GoPay
+                        </button>
+                        <button type="button" data-tab="qris"
+                            class="pay-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-300 hover:text-white">
+                            <i class="fa-solid fa-qrcode"></i> QRIS
+                        </button>
+                        <button type="button" data-tab="other"
+                            class="pay-tab py-2.5 px-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 text-slate-300 hover:text-white">
+                            <i class="fa-solid fa-building-columns"></i> Bank / Lainnya
+                        </button>
+                    </div>
+
+                    <!-- Konten Tab GoPay -->
+                    <div id="tab-gopay" class="pay-content rounded-2xl bg-midnight/50 border border-emerald-500/30 p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl shrink-0">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                </div>
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 mb-1">REKOMENDASI UTAMA</span>
+                                    <h3 class="text-white font-bold text-base">GoPay</h3>
+                                    <p id="gopay-number-display" class="font-mono text-lg sm:text-xl font-bold text-gold-300 tracking-wider">082297314918</p>
+                                    <p class="text-xs text-slate-400">a.n. <span class="sender-account-name">Elisia Lase</span></p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyTextById('gopay-number-display', 'Nomor GoPay')"
+                <!-- Pilihan Metode Pembayaran (Hanya GoPay & Bank BRI) -->
+                <div class="mb-8">
+                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-3">2. Pilih Metode Pembayaran</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Kartu GoPay -->
+                        <div class="rounded-2xl bg-midnight/60 border border-emerald-500/35 p-5 flex flex-col justify-between gap-4 hover:border-emerald-400/60 transition">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl shrink-0">
+                                    <i class="fa-solid fa-wallet"></i>
+                                </div>
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 mb-1">E-WALLET</span>
+                                    <h3 class="text-white font-bold text-base">GoPay</h3>
+                                    <p id="gopay-number-display" class="font-mono text-lg sm:text-xl font-bold text-gold-300 tracking-wider mt-0.5">082297314918</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">a.n. <span class="sender-account-name font-medium text-slate-200">Elisia Lase</span></p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyTextById('gopay-number-display', 'Nomor GoPay')"
+                                class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i> Salin Nomor GoPay
+                            </button>
+                        </div>
+
+                        <!-- Kartu Bank BRI -->
+                        <div class="rounded-2xl bg-midnight/60 border border-blue-500/35 p-5 flex flex-col justify-between gap-4 hover:border-blue-400/60 transition">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-400 text-xl shrink-0">
+                                    <i class="fa-solid fa-building-columns"></i>
+                                </div>
+                                <div>
+                                    <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-300 mb-1">TRANSFER BANK</span>
+                                    <h3 class="text-white font-bold text-base">Bank BRI</h3>
+                                    <p id="bri-number-display" class="font-mono text-base sm:text-lg font-bold text-gold-300 tracking-wider mt-0.5 break-all">803901002091533</p>
+                                    <p class="text-xs text-slate-400 mt-0.5">a.n. <span class="sender-account-name font-medium text-slate-200">Elisia Lase</span></p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyTextById('bri-number-display', 'No. Rek Bank BRI')"
+                                class="w-full py-2.5 px-4 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/40 text-blue-200 font-semibold text-xs sm:text-sm transition active:scale-95 flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i> Salin No. Rek BRI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Konfirmasi Hadiah -->
+                <form id="gift-confirm-form" class="border-t border-white/10 pt-7 space-y-4">
+                    <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">3. Konfirmasi & Catat Pengiriman</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <input type="text" id="gift-sender-name" required placeholder="Nama Anda (contoh: Budi)"
+                                class="glass-input w-full rounded-xl py-3 px-4 text-sm text-white">
+                        </div>
+                        <div>
+                            <select id="gift-method" required
+                                class="glass-input w-full rounded-xl py-3 px-4 text-sm text-white bg-navy">
+                                <option value="GoPay">Metode: GoPay</option>
+                                <option value="Bank BRI">Metode: Bank BRI</option>
+                            </select>
+                        </div>
+                        <div>
+                            <input type="text" id="gift-amount-summary" readonly
+                                class="glass-input w-full rounded-xl py-3 px-4 text-sm text-gold-300 font-bold bg-gold-500/5 border-gold-500/30">
+                        </div>
+                    </div>
+                    <div>
+                        <textarea id="gift-message" rows="2" placeholder="Tulis doa atau harapan terbaik untuk tahun 2027 (opsional)..."
+                            class="glass-input w-full rounded-xl py-3 px-4 text-sm text-white resize-none"></textarea>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button type="submit"
+                            class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 text-midnight font-bold text-sm shadow-lg shadow-gold-500/20 hover:brightness-110 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Konfirmasi & Catat Nama Saya
+                        </button>
+                        <button type="button" id="gift-wa-btn"
+                            class="sm:w-auto px-5 py-3.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-semibold text-sm transition active:scale-[0.98] flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            Konfirmasi via WhatsApp
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Daftar Pengirim Hadiah Tercatat -->
+                <div class="border-t border-white/10 mt-9 pt-7">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                        <div>
+                            <h3 class="font-serif text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-award text-gold-400"></i>
+                                Daftar Pengirim Hadiah Tercatat
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Terima kasih atas partisipasi dan kebaikan hati Anda di awal tahun 2027.</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="px-3.5 py-2 rounded-xl bg-gold-500/10 border border-gold-400/30 text-right">
+                                <span class="block text-[10px] uppercase tracking-wider text-gold-300/80">Total Terkumpul</span>
+                                <span id="total-gift-amount" class="font-mono font-bold text-sm text-gold-300">Rp0</span>
+                            </div>
+                            <div class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-right">
+                                <span class="block text-[10px] uppercase tracking-wider text-slate-400">Pengirim</span>
+                                <span id="total-gift-count" class="font-mono font-bold text-sm text-white">0 Orang</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="recorded-gifts-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <!-- Daftar pengirim hadiah dirender via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. RUANG TERBUKA PENGUNJUNG (GUESTBOOK / MASUKAN) -->
+        <section id="guestbook-section" class="scroll-mt-8 space-y-8">
+            <div class="glass-card rounded-3xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="text-gold-400 text-xs font-bold uppercase tracking-widest block mb-1">Terbuka Untuk Semua</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Ruang Ucapan & Masukan</h2>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 text-xs text-slate-400 bg-white/5 px-3 py-1.5 rounded-full border border-white/10 w-fit">
+                        <i class="fa-solid fa-comments text-gold-400"></i>
+                        <span id="wishes-count">0</span> Pesan Tersimpan
+                    </span>
+                </div>
+
+                <!-- Form Guestbook -->
+                <form id="guestbook-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" id="guest-name" required placeholder="Nama Lengkap / Panggilan"
+                            class="glass-input w-full rounded-xl py-3 px-4 text-sm text-white">
+                        <select id="guest-category"
+                            class="glass-input w-full rounded-xl py-3 px-4 text-sm text-white bg-navy">
+                            <option value="Ucapan Tahun Baru">Ucapan Tahun Baru</option>
+                            <option value="Doa & Harapan">Doa & Harapan</option>
+                            <option value="Masukan & Saran">Masukan & Saran</option>
+                        </select>
+                    </div>
+                    <textarea id="guest-message" rows="3" required placeholder="Tulis ucapan selamat tahun baru, doa, atau masukan membangun..."
+                        class="glass-input w-full rounded-xl py-3 px-4 text-sm text-white resize-none"></textarea>
+                    <button type="submit"
+                        class="px-6 py-3 rounded-xl bg-white/10 hover:bg-gold-500 hover:text-midnight border border-gold-400/30 text-gold-200 font-semibold text-sm transition active:scale-95 flex items-center justify-center gap-2 w-full sm:w-auto">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                        Kirim ke Dinding Ucapan
+                    </button>
+                </form>
+            </div>
+
+            <!-- Daftar Dinding Doa & Apresiasi -->
+            <div>
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mb-4 flex items-center gap-2.5">
+                    <i class="fa-solid fa-star text-gold-400 text-lg"></i>
+                    Dinding Doa & Apresiasi
+                </h3>
+                <div id="wishes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Kartu ucapan akan dirender via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center pt-6 border-t border-white/10 text-xs text-slate-400 space-y-1">
+            <p>Selamat Tahun Baru 2027 • Dibuat dengan penuh rasa syukur & harapan baru.</p>
+            <p class="text-slate-500">Data tersimpan secara lokal di peramban Anda.</p>
+        </footer>
+    </main>
+
+    <!-- 4. MODAL PENGATURAN PENGIRIM (ADMIN MINI) -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="glass-card w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-6 relative border border-gold-400/30">
+            <button id="close-settings-btn" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="font-serif text-xl font-bold text-gold-300 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-sliders"></i> Pengaturan Pengirim
+            </h3>
+            <p class="text-xs text-slate-400 mb-5">Ubah data ucapan, nomor rekening, unggah QRIS, atau buat tautan khusus WhatsApp.</p>
+
+            <!-- Fitur Buat Link Khusus -->
+            <div class="bg-gold-500/10 border border-gold-400/25 rounded-2xl p-4 mb-6">
+                <label class="block text-xs font-bold text-gold-300 uppercase tracking-wider mb-2">
+                    <i class="fa-solid fa-link mr-1"></i> Buat Link Khusus Penerima
+                </label>
+                <div class="flex gap-2">
+                    <input type="text" id="link-recipient-input" placeholder="Nama penerima (mis: Budi)"
+                        class="glass-input flex-1 rounded-xl py-2.5 px-3 text-xs text-white">
+                    <button type="button" id="copy-custom-link-btn"
+                        class="px-4 py-2.5 rounded-xl bg-gold-500 text-midnight font-bold text-xs hover:brightness-110 transition whitespace-nowrap">
+                        Salin Link
+                    </button>
+                </div>
+            </div>
+
+            <!-- Form Pengaturan Data -->
+            <form id="settings-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Nama Pengirim / Penerima Uang</label>
+                    <input type="text" id="set-sender-name" class="glass-input w-full rounded-xl py-2.5 px-3 text-sm text-white">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1">Teks Ucapan Utama</label>
+                    <textarea id="set-greeting-text" rows="3" class="glass-input w-full rounded-xl py-2.5 px-3 text-sm text-white resize-none"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Nomor GoPay</label>
+                        <input type="text" id="set-gopay" class="glass-input w-full rounded-xl py-2.5 px-3 text-sm text-white font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Nomor Rekening Bank BRI</label>
+                        <input type="text" id="set-bri" class="glass-input w-full rounded-xl py-2.5 px-3 text-sm text-white font-mono">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs text-slate-300 mb-1">Nomor WhatsApp Konfirmasi</label>
+                        <input type="text" id="set-whatsapp" placeholder="082297314918" class="glass-input w-full rounded-xl py-2.5 px-3 text-sm text-white font-mono">
+                    </div>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-gold-500 text-midnight font-bold text-sm hover:brightness-110 transition">
+                        Simpan Perubahan
+                    </button>
+                    <button type="button" id="reset-settings-btn" class="px-4 py-3 rounded-xl bg-white/10 text-slate-300 hover:text-white text-xs font-semibold transition">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="glass-card border border-gold-400/50 bg-navy/95 px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-sm font-medium text-white whitespace-nowrap">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-gold-400"></i>
+            <span id="toast-message">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <!-- JavaScript Utama -->
+    <script>
+        // ==========================================
+        // 1. DEFAULT DATA & STATE (LOCALSTORAGE)
+        // ==========================================
+        const DEFAULT_SETTINGS = {
+            senderName: 'Elisia Lase',
+            greetingText: 'Terima kasih telah menjadi bagian indah dalam perjalanan tahun 2026. Semoga di lembaran baru tahun 2027 ini, kita semua senantiasa diberkahi kesehatan, kedamaian, kelimpahan rezeki, dan kebahagiaan yang tiada henti.',
+            gopay: '082297314918',
+            bri: '803901002091533',
+            whatsapp: '082297314918'
+        };
+
+        const DEFAULT_WISHES = [
+            {
+                id: 'w1',
+                name: 'Rina Wijaya',
+                category: 'Doa & Harapan',
+                method: 'GoPay',
+                message: 'Selamat Tahun Baru 2027! Semoga semua rencana baik di tahun ini dilancarkan, sehat selalu sekeluarga dan rezekinya makin berlimpah.',
+                amount: 50000,
+                time: 'Baru saja'
+            },
+            {
+                id: 'w2',
+                name: 'Dimas Pratama',
+                category: 'Ucapan Tahun Baru',
+                message: 'Happy New Year 2027! Terima kasih sudah selalu jadi teman yang suportif sepanjang 2026. Sukses terus ya!',
+                amount: 0,
+                time: '15 menit lalu'
+            },
+            {
+                id: 'w3',
+                name: 'Siti Rahma',
+                category: 'Masukan & Saran',
+                message: 'Keren banget tampilan ucapan digitalnya! Semoga tahun 2027 makin banyak karya-karya kreatif seperti ini.',
+                amount: 0,
+                time: '1 jam lalu'
+            }
+        ];
+
+        let settings = JSON.parse(localStorage.getItem('ny2027_settings')) || { ...DEFAULT_SETTINGS };
+        let wishes = JSON.parse(localStorage.getItem('ny2027_wishes')) || [...DEFAULT_WISHES];
+        let selectedAmount = 50000;
+
+        // ==========================================
+        // 2. UTILITAS FORMAT RUPIAH & TOAST
+        // ==========================================
+        function formatRupiah(num) {
+            return new Intl.NumberFormat('id-ID').format(num || 0);
+        }
+
+        function showToast(message, icon = 'fa-circle-check', colorClass = 'text-gold-400') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = `fa-solid ${icon} ${colorClass}`;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3000);
+        }
+
+        function copyText(text, label = 'Teks') {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} berhasil disalin!`, 'fa-check-double', 'text-emerald-400');
+            } catch (e) {
+                showToast('Gagal menyalin teks.', 'fa-circle-exclamation', 'text-red-400');
+            }
+            document.body.removeChild(temp);
+        }
+
+        function copyTextById(id, label) {
+            const el = document.getElementById(id);
+            if (el) copyText(el.textContent.trim(), label);
+        }
+
+        // ==========================================
+        // 3. RENDER PENGATURAN & URL PARAMETER (?to=)
+        // ==========================================
+        function applyUrlRecipient() {
+            const params = new URLSearchParams(window.location.search);
+            const toName = params.get('to');
+            const recipientEl = document.getElementById('recipient-name');
+            if (toName && toName.trim() !== '') {
+                recipientEl.textContent = decodeURIComponent(toName).replace(/[<>]/g, '');
+            } else {
+                recipientEl.textContent = 'Sahabat & Keluarga Tersayang';
+            }
+        }
+
+        function renderSettings() {
+            document.getElementById('sender-name-display').textContent = `— ${settings.senderName}`;
+            document.querySelectorAll('.sender-account-name').forEach(el => {
+                el.textContent = settings.senderName;
+            });
+            document.getElementById('main-greeting-text').textContent = settings.greetingText;
+            document.getElementById('gopay-number-display').textContent = settings.gopay;
+            document.getElementById('bri-number-display').textContent = settings.bri;
+
+            // Isi form modal
+            document.getElementById('set-sender-name').value = settings.senderName;
+            document.getElementById('set-greeting-text').value = settings.greetingText;
+            document.getElementById('set-gopay').value = settings.gopay;
+            document.getElementById('set-bri').value = settings.bri;
+            document.getElementById('set-whatsapp').value = settings.whatsapp || DEFAULT_SETTINGS.whatsapp;
+        }
+
+        // ==========================================
+        // 4. RENDER DINDING DOA & UCAPAN
+        // ==========================================
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+        }
+
+        function renderWishes() {
+            const container = document.getElementById('wishes-list');
+            const giftsContainer = document.getElementById('recorded-gifts-list');
+            document.getElementById('wishes-count').textContent = wishes.length;
+
+            // Hitung & render Daftar Pengirim Hadiah Tercatat
+            const recordedGifts = wishes.filter(item => item.amount && item.amount > 0);
+            const totalAmount = recordedGifts.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+            document.getElementById('total-gift-amount').textContent = `Rp${formatRupiah(totalAmount)}`;
+            document.getElementById('total-gift-count').textContent = `${recordedGifts.length} Orang`;
+
+            if (recordedGifts.length === 0) {
+                giftsContainer.innerHTML = `<p class="text-slate-400 text-xs col-span-full text-center py-4 bg-white/5 rounded-xl border border-dashed border-white/10">Belum ada pengirim hadiah tercatat. Jadilah yang pertama!</p>`;
+            } else {
+                giftsContainer.innerHTML = recordedGifts.map(item => {
+                    const methodLabel = item.method || 'GoPay';
+                    const isBri = methodLabel.toLowerCase().includes('bri');
+                    const methodBadge = isBri
+                        ? 'bg-blue-500/15 text-blue-300 border-blue-400/30'
+                        : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30';
+
+                    return `
+                        <div class="rounded-2xl bg-midnight/60 border border-gold-400/20 p-4 flex flex-col justify-between gap-2.5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-gold-500/20 border border-gold-400/30 flex items-center justify-center text-gold-300 font-bold text-xs shrink-0">
+                                        ${escapeHtml(item.name.charAt(0).toUpperCase())}
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-white leading-tight">${escapeHtml(item.name)}</h4>
+                                        <span class="text-[10px] text-slate-400">${escapeHtml(item.time)}</span>
+                                    </div>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="block font-mono font-bold text-xs text-gold-300">Rp${formatRupiah(item.amount)}</span>
+                                    <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-semibold border ${methodBadge}">${escapeHtml(methodLabel)}</span>
+                                </div>
+                            </div>
+                            ${item.message ? `<p class="text-xs text-slate-300 italic">"${escapeHtml(item.message)}"</p>` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            if (wishes.length === 0) {
+                container.innerHTML = `<p class="text-slate-400 text-sm col-span-full text-center py-6">Belum ada ucapan. Jadilah yang pertama menulis!</p>`;
+                return;
+            }
+
+            container.innerHTML = wishes.map(item => {
+                const isGift = item.amount && item.amount > 0;
+                const badgeClass = isGift
+                    ? 'bg-gold-500/20 text-gold-300 border-gold-400/30'
+                    : item.category === 'Masukan & Saran'
+                        ? 'bg-sky-500/15 text-sky-300 border-sky-400/30'
+                        : 'bg-white/10 text-slate-300 border-white/10';
+
+                return `
+                    <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3 border border-white/10 hover:border-gold-400/30 transition">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-2.5">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-400/30 to-navy border border-gold-400/30 flex items-center justify-center text-gold-300 font-bold text-sm shrink-0">
+                                        ${escapeHtml(item.name.charAt(0).toUpperCase())}
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-white leading-tight">${escapeHtml(item.name)}</h4>
+                                        <span class="text-[11px] text-slate-400">${escapeHtml(item.time)}</span>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold border whitespace-nowrap ${badgeClass}">
+                                    ${isGift ? `<i class="fa-solid fa-gift mr-1"></i>Rp${formatRupiah(item.amount)}` : escapeHtml(item.category)}
+                                </span>
+                            </div>
+                            <p class="text-sm text-slate-200 leading-relaxed">"${escapeHtml(item.message)}"</p>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 5. LOGIKA NOMINAL & TAB PEMBAYARAN
+        // ==========================================
+        const amountInput = document.getElementById('custom-amount-input');
+        const amountSummary = document.getElementById('gift-amount-summary');
+        const nominalBtns = document.querySelectorAll('.nominal-btn');
+
+        function updateAmountUI(value) {
+            selectedAmount = Math.max(0, parseInt(value, 10) || 0);
+            amountInput.value = selectedAmount > 0 ? formatRupiah(selectedAmount) : '';
+            amountSummary.value = `Nominal: Rp${formatRupiah(selectedAmount)}`;
+
+            nominalBtns.forEach(btn => {
+                const btnVal = parseInt(btn.dataset.amount, 10);
+                if (btnVal === selectedAmount) {
+                    btn.className = 'nominal-btn py-3 px-3 rounded-xl border border-gold-400 bg-gold-500/20 text-sm font-bold text-gold-300 transition shadow-sm shadow-gold-500/10';
+                } else {
+                    btn.className = 'nominal-btn py-3 px-3 rounded-xl border border-white/10 bg-white/5 text-sm font-semibold text-slate-200 hover:border-gold-400/60 transition';
+                }
+            });
+        }
+
+        nominalBtns.forEach(btn => {
+            btn.addEventListener('click', () => updateAmountUI(btn.dataset.amount));
+        });
+
+        amountInput.addEventListener('input', (e) => {
+            const raw = e.target.value.replace(/\D/g, '');
+            updateAmountUI(raw);
+        });
+
+        // ==========================================
+        // 6. SUBMIT FORM HADIAH & GUESTBOOK
+        // ==========================================
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 90,
+                    spread: 75,
+                    origin: { y: 0.65 },
+                    colors: ['#F3D27A', '#D4A024', '#FFFFFF', '#34D399']
+                });
+            }
+        }
+
+        document.getElementById('gift-confirm-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('gift-sender-name').value.trim();
+            const method = document.getElementById('gift-method').value;
+            const message = document.getElementById('gift-message').value.trim() || 'Selamat Tahun Baru 2027!';
+            if (!name) return;
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
+            wishes.unshift({
+                id: 'g-' + Date.now(),
+                name,
+                category: 'Hadiah & Doa',
+                method,
+                message,
+                amount: selectedAmount,
+                time: `Hari ini, ${timeStr}`
+            });
+            localStorage.setItem('ny2027_wishes', JSON.stringify(wishes));
+            renderWishes();
+            triggerConfetti();
+
+            e.target.reset();
+            updateAmountUI(selectedAmount);
+            showToast(`Terima kasih banyak, ${name}! Namamu sudah tercatat.`, 'fa-heart', 'text-gold-400');
+            document.getElementById('recorded-gifts-list').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        // Konfirmasi Opsional via WhatsApp
+        document.getElementById('gift-wa-btn').addEventListener('click', () => {
+            const name = document.getElementById('gift-sender-name').value.trim() || 'Hamba Allah';
+            const method = document.getElementById('gift-method').value;
+            const message = document.getElementById('gift-message').value.trim() || 'Selamat Tahun Baru 2027!';
+            const rawWa = (settings.whatsapp || '082297314918').replace(/\D/g, '');
+            const waNumber = rawWa.startsWith('0') ? '62' + rawWa.slice(1) : (rawWa.startsWith('62') ? rawWa : '62' + rawWa);
+            const text = `Halo ${settings.senderName}, saya *${name}* ingin konfirmasi kirim hadiah Tahun Baru 2027 sebesar *Rp${formatRupiah(selectedAmount)}* via *${method}*.\n\nDoa & Pesan:\n"${message}"`;
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`, '_blank');
+        });
+
+        document.getElementById('guestbook-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            const category = document.getElementById('guest-category').value;
+            const message = document.getElementById('guest-message').value.trim();
+            if (!name || !message) return;
+
+            wishes.unshift({
+                id: 'w-' + Date.now(),
+                name,
+                category,
+                message,
+                amount: 0,
+                time: 'Baru saja'
+            });
+            localStorage.setItem('ny2027_wishes', JSON.stringify(wishes));
+            renderWishes();
+            e.target.reset();
+            showToast('Terima kasih! Pesanmu berhasil ditambahkan.', 'fa-circle-check', 'text-emerald-400');
+        });
+
+        // ==========================================
+        // 7. MODAL PENGATURAN PENGIRIM
+        // ==========================================
+        const modal = document.getElementById('settings-modal');
+        document.getElementById('open-settings-btn').addEventListener('click', () => {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+        document.getElementById('close-settings-btn').addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+
+        document.getElementById('settings-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            settings.senderName = document.getElementById('set-sender-name').value.trim() || DEFAULT_SETTINGS.senderName;
+            settings.greetingText = document.getElementById('set-greeting-text').value.trim() || DEFAULT_SETTINGS.greetingText;
+            settings.gopay = document.getElementById('set-gopay').value.trim() || DEFAULT_SETTINGS.gopay;
+            settings.bri = document.getElementById('set-bri').value.trim() || DEFAULT_SETTINGS.bri;
+            settings.whatsapp = document.getElementById('set-whatsapp').value.trim() || DEFAULT_SETTINGS.whatsapp;
+
+            localStorage.setItem('ny2027_settings', JSON.stringify(settings));
+            renderSettings();
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            showToast('Pengaturan berhasil disimpan!', 'fa-circle-check', 'text-emerald-400');
+        });
+
+        document.getElementById('reset-settings-btn').addEventListener('click', () => {
+            settings = { ...DEFAULT_SETTINGS };
+            localStorage.removeItem('ny2027_settings');
+            renderSettings();
+            showToast('Pengaturan dikembalikan ke bawaan.', 'fa-rotate-left', 'text-slate-300');
+        });
+
+        // Buat Link Khusus (?to=Nama)
+        document.getElementById('copy-custom-link-btn').addEventListener('click', () => {
+            const name = document.getElementById('link-recipient-input').value.trim();
+            if (!name) {
+                showToast('Masukkan nama penerima dulu.', 'fa-circle-exclamation', 'text-gold-400');
+                return;
+            }
+            const baseUrl = window.location.origin + window.location.pathname;
+            const customUrl = `${baseUrl}?to=${encodeURIComponent(name)}`;
+            copyText(customUrl, `Link untuk ${name}`);
+        });
+
+        // ==========================================
+        // 8. ANIMASI KEMBANG API CANVAS (HALUS)
+        // ==========================================
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * (canvas.height * 0.55);
+            const colors = ['#F3D27A', '#E5B84B', '#FFFFFF', '#60A5FA', '#34D399'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const count = 26 + Math.floor(Math.random() * 14);
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count;
+                const speed = 1 + Math.random() * 2.2;
+                particles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    decay: 0.012 + Math.random() * 0.01,
+                    color,
+                    size: 1.5 + Math.random() * 1.5
+                });
+            }
+        }
+
+        function animateFireworks() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (Math.random() < 0.018) {
+                createFirework();
+            }
+
+            particles = particles.filter(p => p.alpha > 0.02);
+            for (const p of particles) {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.015; // gravitasi halus
+                p.alpha -= p.decay;
+
+                ctx.save();
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animateFireworks);
+        }
+
+        // ==========================================
+        // 9. INISIALISASI SAAT HALAMAN DIMUAT
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            applyUrlRecipient();
+            renderSettings();
+            renderWishes();
+            updateAmountUI(50000);
+            createFirework();
+            animateFireworks();
+        });
+    </script>
+</body>
+</html>
