@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selamat Tahun Baru 2027 — Elisia Lase</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #070b14;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(240, 201, 107, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(96, 165, 250, 0.10), transparent 35%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23f0c96b' stroke-opacity='0.11' stroke-width='2'%3E%3Ccircle cx='210' cy='210' r='85' stroke-dasharray='6 8'/%3E%3Cpath d='M210 90v30M210 300v30M90 210h30M300 210h30M125 125l22 22M273 273l22 22M295 125l-22 22M147 273l-22 22'/%3E%3Cpath d='M70 70l8-20 8 20 20 8-20 8-8 20-8-20-20-8zM340 330l6-15 6 15 15 6-15 6-6 15-6-15-15-6z'/%3E%3C/g%3E%3Ctext x='210' y='222' text-anchor='middle' font-family='Georgia, serif' font-size='54' font-weight='bold' fill='%23f0c96b' fill-opacity='0.08'%3E2027%3C/text%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-attachment: fixed;
+      color: #f3f6fc;
+      margin: 0;
+      padding: 20px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+    .card {
+      background: rgba(16, 24, 42, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(240, 201, 107, .32);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+    }
+    h1, h2 { color: #f0c96b; margin-top: 0; }
+    .greeting p { line-height: 1.65; color: #e2e8f0; margin: 0 0 12px; }
+    label { display: block; font-size: 13px; color: #9fb0c8; margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #2b3a55; background: #0a101d; color: #fff; box-sizing: border-box; }
+    button { margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 8px; background: #f0c96b; color: #111; font-weight: 700; cursor: pointer; }
+    .entry { border-top: 1px solid rgba(255,255,255,.1); padding: 10px 0; }
+    .msg { margin-top: 8px; color: #f0c96b; font-size: 14px; }
+    .muted { color: #9fb0c8; font-size: 14px; }
+  
+    .watermark-layer {
+      position: fixed;
+      inset: 0;
+      background-repeat: repeat;
+      background-size: 320px auto;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="watermark-layer" aria-hidden="true"></div>
+  <div class="wrap">
+    <section class="card greeting">
+      <h1>Selamat Tahun Baru 2027, lek! 🎉🥂</h1>
+      <p id="recipient" class="muted">Untuk Sahabat &amp; Keluarga</p>
+      <p>Semoga di lembaran baru ini kamu selalu diberi kesehatan, panjang umur, rezeki yang melimpah, segala urusan dimudahkan, dan semua harapan baikmu bisa terwujud satu per satu. Tahun boleh berganti, tapi semoga persahabatan kita makin awet, makin kompak, anti-wacana, dan nggak pernah kehabisan bahan buat bercanda! WKWKWK! 🤣</p>
+      <p>Oh iya, lek, kalau berkenan dan lagi ada rezeki lebih, boleh dong kirim angpao Tahun Baru 50 ribu ke rekening sahabatmu ini—biar saldo 2027-nya langsung pemanasan sebelum diserbu tagihan. Anggap saja hadiah kecil untuk menyambut tahun baru sekaligus berbagi kebahagiaan. Nggak harus dipaksakan kok, tapi kalau terkirim, kebahagiaanku tentu berlipat ganda! 😂💸</p>
+      <p>Pokoknya sukses selalu ya, lek! Semoga dompet makin tebal, rekening makin subur, lebih banyak transferan masuk daripada notifikasi tagihan, dan persahabatan kita tetap terjaga. Ingat, doa tulus dariku selalu gratis—tapi kalau bonus transfer datang, tentu makin manis! 🤣❤️🥂</p>
+      <p style="margin-top:14px;">GoPay: <strong>082297314918</strong> | Bank BRI: <strong>803901002091533</strong> (a.n. Elisia Lase)</p>
+    </section>
+
+    <section class="card">
+      <h2>Kirim Hadiah</h2>
+      <form id="giftForm">
+        <label for="senderName">Nama Pengirim</label>
+        <input id="senderName" required placeholder="Nama Anda" />
+        <label for="paymentMethod">Metode</label>
+        <select id="paymentMethod">
+          <option value="gopay">GoPay</option>
+          <option value="bri">Bank BRI</option>
+        </select>
+        <label for="amountIdr">Nominal (Rp)</label>
+        <input id="amountIdr" type="number" min="1000" required value="50000" />
+        <label for="giftMessage">Pesan (opsional)</label>
+        <textarea id="giftMessage" rows="2"></textarea>
+        <button type="submit">Catat Hadiah</button>
+        <div id="giftStatus" class="msg"></div>
+        <div id="waBox"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Pengirim Terverifikasi</h2>
+      <div>Total: <strong id="totalAmount">Rp 0</strong> (<span id="totalCount">0</span>)</div>
+      <div id="giftList">Memuat...</div>
+    </section>
+
+    <section class="card">
+      <h2>Buku Tamu</h2>
+      <div id="guestLockNotice" class="muted">
+        Kirim dan catat hadiah terlebih dahulu (GoPay 082297314918 / Bank BRI 803901002091533 a.n. Elisia Lase) untuk membuka form ucapan.
+      </div>
+      <form id="guestForm" style="display:none;">
+        <label for="authorName">Nama</label>
+        <input id="authorName" required placeholder="Nama Anda" />
+        <label for="guestMessage">Ucapan</label>
+        <textarea id="guestMessage" rows="2" required></textarea>
+        <button type="submit">Kirim Ucapan</button>
+        <div id="guestStatus" class="msg"></div>
+      </form>
+      <div id="guestList">Memuat...</div>
+    </section>
+  </div>
+
+  <script>
+    const WA = '6282297314918';
+    const GIFT_KEY = 'ny2027_last_gift_id';
+    let lastGiftId = localStorage.getItem(GIFT_KEY) || '';
+    const recipient = new URLSearchParams(location.search).get('to') || '';
+    if (recipient) document.getElementById('recipient').textContent = 'Untuk: ' + recipient;
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function syncGuestFormLock() {
+      const unlocked = Boolean(lastGiftId);
+      document.getElementById('guestLockNotice').style.display = unlocked ? 'none' : 'block';
+      document.getElementById('guestForm').style.display = unlocked ? 'block' : 'none';
+    }
+
+    async function loadGifts() {
+      const r = await fetch('/api/gifts');
+      if (!r.ok) return;
+      const { entries = [], summary = {} } = await r.json();
+      document.getElementById('totalAmount').textContent = 'Rp ' + Number(summary.total_verified_idr || 0).toLocaleString('id-ID');
+      document.getElementById('totalCount').textContent = summary.verified_count || 0;
+      document.getElementById('giftList').innerHTML = entries.map(e => `<div class="entry"><strong>${esc(e.sender_name)}</strong> (${esc(e.payment_method).toUpperCase()} • Rp ${Number(e.amount_idr).toLocaleString('id-ID')})${e.message ? `<p>${esc(e.message)}</p>` : ''}</div>`).join('') || '<p>Belum ada yang terverifikasi.</p>';
+    }
+
+    async function loadGuestbook() {
+      const r = await fetch('/api/guestbook');
+      if (!r.ok) return;
+      const { entries = [] } = await r.json();
+      document.getElementById('guestList').innerHTML = entries.map(e => `<div class="entry"><strong>${esc(e.author_name)}</strong><p>${esc(e.message)}</p></div>`).join('') || '<p>Belum ada ucapan.</p>';
+    }
+
+    document.getElementById('giftForm').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const sender_name = document.getElementById('senderName').value.trim();
+      const payment_method = document.getElementById('paymentMethod').value;
+      const amount_idr = Number(document.getElementById('amountIdr').value);
+      const message = document.getElementById('giftMessage').value.trim();
+      const r = await fetch('/api/gifts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ recipient_name: recipient || null, sender_name, payment_method, amount_idr, message })
+      });
+      const d = await r.json();
+      document.getElementById('giftStatus').textContent = r.ok ? 'Tercatat, menunggu verifikasi Elisia Lase.' : (d.error || 'Gagal');
+      if (r.ok) {
+        lastGiftId = String(d.id || d.gift_id || 'recorded');
+        localStorage.setItem(GIFT_KEY, lastGiftId);
+        syncGuestFormLock();
+        const txt = encodeURIComponent(`Halo Elisia Lase, saya ${sender_name} sudah kirim hadiah Rp${amount_idr.toLocaleString('id-ID')} via ${payment_method.toUpperCase()}.`);
+        document.getElementById('waBox').innerHTML = `<a style="color:#7ef0a6" target="_blank" href="https://wa.me/${WA}?text=${txt}">Konfirmasi via WhatsApp</a>`;
+        ev.target.reset();
+        document.getElementById('amountIdr').value = '50000';
+      }
+    });
+
+    document.getElementById('guestForm').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const author_name = document.getElementById('authorName').value.trim();
+      const message = document.getElementById('guestMessage').value.trim();
+      const r = await fetch('/api/guestbook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ recipient_name: recipient || null, author_name, message, gift_id: Number(lastGiftId) || null })
+      });
+      const d = await r.json();
+      document.getElementById('guestStatus').textContent = r.ok ? 'Ucapan terkirim.' : (d.error || 'Gagal');
+      if (r.ok) { ev.target.reset(); loadGuestbook(); }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => { syncGuestFormLock(); loadGifts(); loadGuestbook(); });
+  </script>
+</body>
+</html>
